@@ -1,0 +1,3 @@
+schedule:
+  zone: Asia/Seoul
+  cron: "0 0 23 * * *"

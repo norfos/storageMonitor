@@ -1,0 +1,112 @@
+/* 전체 레이아웃 */
+.page {
+    padding: 18px 22px;
+    font-family: "Malgun Gothic", "맑은 고딕", Arial, sans-serif;
+    color: #111;
+}
+
+.hint {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.hint-star {
+    color: #e60000;
+    font-weight: 700;
+    margin-right: 6px;
+}
+
+.section-title {
+    margin: 18px 0 10px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* 테이블 공통 */
+.table-wrap {
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid #ddd;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.data-table thead th {
+    padding: 12px 10px;
+    text-align: left;
+    color: #fff;
+    font-weight: 800;
+    font-size: 16px;
+    border-right: 1px solid rgba(255,255,255,0.25);
+}
+
+.data-table tbody td {
+    padding: 12px 10px;
+    border-top: 1px solid #e6e6e6;
+    border-right: 1px solid #f0f0f0;
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.data-table tbody tr:nth-child(even) td {
+    background: rgba(0,0,0,0.02);
+}
+
+.data-table tbody tr.clickable:hover td {
+    cursor: pointer;
+    background: rgba(0,0,0,0.06);
+}
+
+/* 컬럼별 폭(원하면 조정) */
+.data-table th:nth-child(1), .data-table td:nth-child(1) { width: 9%; }  /* SATEL */
+.data-table th:nth-child(2), .data-table td:nth-child(2) { width: 10%; } /* SENSOR */
+.data-table th:nth-child(3), .data-table td:nth-child(3) { width: 7%; }  /* LVL */
+.data-table th:nth-child(4), .data-table td:nth-child(4) { width: 30%; } /* FILE_PATH */
+.data-table th:nth-child(5), .data-table td:nth-child(5) { width: 22%; } /* FILE_NAME */
+.data-table th:nth-child(6), .data-table td:nth-child(6) { width: 10%; } /* CYCLE */
+.data-table th:nth-child(7), .data-table td:nth-child(7) { width: 12%; } /* DEL_TIME */
+
+.empty {
+    text-align: center;
+    color: #666;
+}
+
+/* 미표출 / 정상표출 헤더 색상 */
+.table-wrap.notrct .data-table thead th {
+    background: #f08a24; /* 주황 */
+}
+.table-wrap.rct .data-table thead th {
+    background: #3e6fc2; /* 파랑 */
+}
+
+/* 페이징 */
+.pager {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0 24px;
+}
+
+.pager .btn {
+    border: 1px solid #cfcfcf;
+    background: #fff;
+    padding: 7px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.pager .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.pager .page-info {
+    font-size: 14px;
+    color: #333;
+}

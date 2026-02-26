@@ -1,0 +1,3 @@
+schedule:
+  zone: Asia/Seoul
+  cron: "0 * * * * *"   # 매 분 0초마다 실행

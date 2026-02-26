@@ -1,0 +1,15 @@
+com\soap\service\impl\AmhsServiceImpl$1.class
+com\soap\service\AmhsService.class
+com\soap\db\DBConnectionTest.class
+com\soap\db\MetadataVO.class
+com\soap\vo\AmhsReceiveVo.class
+com\soap\service\impl\AmhsServiceImpl$3.class
+com\soap\Application.class
+com\soap\service\impl\AmhsServiceImpl$2.class
+com\soap\service\impl\AmhsServiceImpl.class
+com\soap\service\impl\AmhsServiceImpl$4.class
+com\soap\web\SoapController.class
+com\soap\scheduler\SoapSchedule.class
+com\soap\db\MetadataMapper.class
+com\soap\vo\AmhsSendVo.class
+com\soap\vo\LoginVo.class

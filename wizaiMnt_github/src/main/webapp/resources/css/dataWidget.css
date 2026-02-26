@@ -1,0 +1,214 @@
+.widget-page {
+    padding: 18px;
+    font-family: "Malgun Gothic","맑은 고딕", Arial, sans-serif;
+}
+
+/* 위젯들을 가로로 배치 */
+.widget-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    align-items: flex-start;
+}
+
+.widget-card {
+    width: 280px;
+    border: 2px dashed #1d2b4f; /* 파란 점선 느낌 */
+    background: #fff;
+    padding: 0;
+}
+
+.widget-head {
+    background: #000;
+    color: #fff;
+    font-weight: 800;
+    text-align: center;
+    padding: 10px 0;
+    font-size: 22px;
+}
+
+.widget-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.widget-table td {
+    border-top: 1px solid #d9d9d9;
+    padding: 10px 12px;
+    font-size: 20px;
+}
+
+.widget-table td.cnt {
+    text-align: right;
+    letter-spacing: 0.5px;
+}
+
+/* fail_cnt > 0 인 행 */
+.widget-table tr.bad td {
+    color: #e40000;
+    font-weight: 800;
+}
+
+/* 펼치기 */
+.widget-table td.more {
+    text-align: center;
+    padding: 10px 0;
+    background: #f5f5f5;
+}
+.btn-more {
+    color: #111;
+    text-decoration: none;
+    font-size: 18px;
+}
+.btn-more:hover {
+    text-decoration: underline;
+}
+
+/* 펼치기 패널 */
+.widget-panel {
+    position: absolute;
+    width: 520px;
+    border: 3px solid #e40000; /* 빨간 외곽 */
+    background: #fff;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+    z-index: 9999;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #000;
+    color: #fff;
+    padding: 10px 12px;
+}
+
+.panel-title {
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.panel-close {
+    border: 1px solid #444;
+    background: #222;
+    color: #fff;
+    padding: 6px 10px;
+    cursor: pointer;
+}
+.panel-close:hover { opacity: 0.9; }
+
+.panel-body {
+    max-height: 520px;
+    overflow-y: auto;
+}
+
+.panel-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.panel-table th {
+    background: #d0d0d0;
+    padding: 12px;
+    font-size: 18px;
+    text-align: center;
+    border-bottom: 1px solid #bbb;
+}
+
+.panel-table td {
+    padding: 12px 14px;
+    border-top: 1px solid #e1e1e1;
+    font-size: 20px;
+}
+
+.panel-table td.cnt {
+    text-align: right;
+}
+
+.panel-table tr.bad td {
+    color: #e40000;
+    font-weight: 800;
+}
+
+.empty, .empty-box {
+    text-align: center;
+    color: #666;
+    padding: 18px;
+    font-size: 16px;
+}
+
+
+/* ===== 모달 ===== */
+.modal{
+    position: fixed;
+    left:50%; top:50%;
+    transform: translate(-50%, -50%);
+    width: 1100px;
+    max-width: calc(100% - 40px);
+    background:#fff;
+    border: 2px solid #222;
+    z-index: 20001;
+    box-shadow: 0 6px 22px rgba(0,0,0,0.25);
+}
+
+.modal-head{
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    background:#000;
+    color:#fff;
+    padding: 10px 12px;
+}
+
+.modal-title{
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.modal-close{
+    border:1px solid #444;
+    background:#222;
+    color:#fff;
+    width: 34px;
+    height: 30px;
+    cursor:pointer;
+}
+
+.pivot-table {
+    min-width: 900px;
+}
+
+.pivot-cell {
+    text-align: center;
+    font-weight: 600;
+}
+
+.modal-body{
+    max-height: 650px;
+    overflow: auto;
+}
+
+.modal-table{
+    width:100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.modal-table th{
+    background:#d0d0d0;
+    padding: 10px;
+    border-bottom: 1px solid #bbb;
+    font-size: 14px;
+}
+
+.modal-table td{
+    padding: 10px;
+    border-top: 1px solid #e1e1e1;
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+

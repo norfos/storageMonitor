@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+ "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.mnt.dao.MonitorDao">
+
+<select id="selectFileMakeList" resultType="map">
+	SELECT file_path, file_ptn
+	FROM public.tb_monitor
+</select>
+ 
+<insert id="insertCheckList" parameterType="java.util.List">
+    INSERT INTO public.tb_monitor
+    (
+        data_cycle,
+        data_del_time,
+        data_c_ymd,
+        data_c_hour,
+        data_c_min,
+        data_i_ymd,
+        data_i_hour,
+        data_i_min,
+        rct_yn,
+        rct_cd,
+        cat_lv1,
+        cat_lv2,
+        cat_lv3,
+        file_path,
+        file_ptn
+    )
+    VALUES
+    <foreach collection="list" item="row" separator=",">
+    (
+        #{row.data_cycle},
+        #{row.data_del_time},
+        #{row.data_c_ymd},
+        #{row.data_c_hour},
+        #{row.data_c_min},
+        #{row.data_i_ymd},
+        #{row.data_i_hour},
+        #{row.data_i_min},
+        #{row.rct_yn},
+        #{row.rct_cd},
+        #{row.cat_lv1},
+        #{row.cat_lv2},
+        #{row.cat_lv3},
+        #{row.file_path},
+        #{row.file_ptn}
+    )
+    </foreach>
+</insert>
+
+<select id="selectCheckList" parameterType="map" resultType="map">
+	SELECT data_seq, file_path, file_ptn
+	FROM public.tb_monitor
+	where 1=1
+	and data_c_ymd = #{data_c_ymd}
+	and data_c_hour = #{data_c_hour}
+	and data_c_min = #{data_c_min}
+	and rct_yn = 'N'
+	and rct_cd = '0'
+</select>
+
+<update id="updateMonitor" parameterType="java.util.List">
+    <foreach collection="list" item="item" separator=";">
+        UPDATE public.tb_monitor
+        SET
+            rct_yn = #{item.rct_yn},
+            rct_cd = #{item.rct_cd}
+        WHERE
+            data_seq = #{item.data_seq}
+    </foreach>
+</update>
+
+<select id="selectCheckListNotRct" parameterType="map" resultType="map">
+	SELECT data_seq, file_path, file_ptn
+	FROM public.tb_monitor
+	where 1=1
+	and data_c_ymd||data_c_hour||data_c_min between #{preTime} and #{nextTime}
+	and rct_yn = 'N'
+	and rct_cd = '2'
+</select>
+
+
+</mapper>

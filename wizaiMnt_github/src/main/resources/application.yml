@@ -1,0 +1,3 @@
+schedule:
+  zone: UTC
+  cron: "0 0 23 * * *"

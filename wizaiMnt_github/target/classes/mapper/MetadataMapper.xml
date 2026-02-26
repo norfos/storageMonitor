@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+ "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.mnt.dao.MetadataDao">
+  
+<select id="itemList" resultType="map">
+	<![CDATA[ 
+	SELECT cat_lv1, cat_lv2, cat_lv3, data_cycle, data_del_time, data_desc, file_path, file_ptn, monitor_yn, tz_cd
+	FROM public.tb_metadata_db
+	where 1=1
+	and monitor_yn = 'Y'
+ 	]]> 
+</select>
+
+
+</mapper>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+ "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.mnt.dao.WebDao">
+
+<select id="selectNotRctDataList" resultType="map">
+	select 
+		cat_lv1, cat_lv2, cat_lv3, file_path, file_ptn, data_cycle, data_del_time
+	from tb_monitor tm
+	where 1=1
+	and data_i_ymd >= to_char(CURRENT_DATE - 30, 'YYYYMMDD')
+	and rct_yn = 'N'
+	and rct_cd in ('2','4')
+	order by data_i_ymd desc, data_c_hour desc, data_c_min desc
+</select>
+
+<select id="selectRctDataList" resultType="map">
+	select 
+		cat_lv1, cat_lv2, cat_lv3, file_path, file_ptn, data_cycle, data_del_time
+	from tb_monitor tm
+	where 1=1
+	<!-- and data_i_ymd >= to_char(CURRENT_DATE - 30, 'YYYYMMDD') -->
+	and rct_yn = 'Y'
+	order by data_i_ymd desc, data_c_hour desc, data_c_min desc
+</select>
+ 
+<select id="selectRctGb" resultType="map">
+    select cat_lv1
+    from tb_monitor
+    where 1=1
+    group by cat_lv1
+    order by cat_lv1
+</select>
+
+<select id="selectRctDataWidgetTop3" parameterType="map" resultType="map">
+    select
+        cat_lv1,
+        cat_lv2,
+        count(*) as tot_cnt,
+        sum(case when rct_yn = 'Y' then 1 else 0 end) as suc_cnt,
+        sum(case when rct_yn = 'N' then 1 else 0 end) as fail_cnt
+    from tb_monitor
+    where 1=1
+      <!-- and data_i_ymd >= to_char(CURRENT_DATE - 30, 'YYYYMMDD') -->
+      and cat_lv1 = #{cat_lv1}
+    group by cat_lv1, cat_lv2
+    order by fail_cnt desc, tot_cnt desc, cat_lv2 asc
+    limit 3
+</select>
+
+<select id="selectRctDataWidgetAll" parameterType="map" resultType="map">
+    select
+        cat_lv1,
+        cat_lv2,
+        count(*) as tot_cnt,
+        sum(case when rct_yn = 'Y' then 1 else 0 end) as suc_cnt,
+        sum(case when rct_yn = 'N' then 1 else 0 end) as fail_cnt
+    from tb_monitor
+    where 1=1
+      <!-- and data_i_ymd >= to_char(CURRENT_DATE - 10, 'YYYYMMDD') -->
+      and cat_lv1 = #{cat_lv1}
+    group by cat_lv1, cat_lv2
+    order by fail_cnt desc, tot_cnt desc, cat_lv2 asc
+</select>
+
+<select id="selectRctDataWidgetPivot" parameterType="map" resultType="map">
+    select
+        data_i_ymd||' '||data_i_hour||':'||data_i_min as data_i_time,
+        data_c_ymd||' '||data_c_hour||':'||data_c_min as data_c_time,
+        cat_lv3,
+        (count(*)::text || '/' ||
+         sum(case when rct_yn = 'Y' then 1 else 0 end)::text || '/' ||
+         sum(case when rct_yn = 'N' then 1 else 0 end)::text) as cat_lv3_result
+    from tb_monitor
+    where 1=1
+      <!-- and data_i_ymd >= to_char(CURRENT_DATE - 10, 'YYYYMMDD') -->
+      and cat_lv1 = #{cat_lv1}
+      and cat_lv2 = #{cat_lv2}
+    group by data_i_time, data_c_time, cat_lv3
+    order by data_i_time desc, data_c_time desc, cat_lv3 asc
+</select>
+
+<select id="selectRctDataWidgetPivotTypes" parameterType="map" resultType="map">
+    select distinct cat_lv3
+    from tb_monitor
+    where 1=1
+      <!-- and data_i_ymd >= to_char(CURRENT_DATE - 10, 'YYYYMMDD') -->
+      and cat_lv1 = #{cat_lv1}
+      and cat_lv2 = #{cat_lv2}
+    order by cat_lv3 asc
+</select>
+
+
+
+</mapper>
